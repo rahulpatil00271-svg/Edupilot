@@ -1,0 +1,13 @@
+services:
+  edupilot-ai:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
+      - JUDGE0_API_URL=${JUDGE0_API_URL:-}
+      - JUDGE0_API_KEY=${JUDGE0_API_KEY:-}
+    restart: unless-stopped

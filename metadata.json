@@ -1,0 +1,6 @@
+{
+  "name": "EDUPILOT AI",
+  "description": "EDUPILOT AI — Your Personal AI Learning Companion for college students with adaptive tutoring, smart learning paths, knowledge gap detection, code lab, semantic library, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

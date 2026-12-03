@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account, onboarding questionnaire, XP, streak, and evolving AI personalization profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "college": { "type": "string", "maxLength": 140 },
+        "branch": { "type": "string", "maxLength": 120 },
+        "semester": { "type": "string", "maxLength": 40 },
+        "subjects": { "type": "array", "maxLength": 12 },
+        "academicGoals": { "type": "string", "maxLength": 500 },
+        "learningStyle": { "type": "string", "enum": ["Visual", "Conceptual", "Step-by-Step", "Hands-On"] },
+        "dailyStudyMinutes": { "type": "integer" },
+        "selfProficiency": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "aiProfileSummary": { "type": "string", "maxLength": 1200 },
+        "aiComplexityLevel": { "type": "string", "enum": ["Foundational", "Standard", "Rigorous"] },
+        "aiConfidence": { "type": "number" },
+        "xp": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "xp",
+        "streakDays",
+        "totalStudyMinutes",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Per-topic mastery score, completion percentage, and time spent for Smart Learning Path",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "masteryScore": { "type": "number" },
+        "completionPercent": { "type": "integer" },
+        "minutesSpent": { "type": "integer" },
+        "attemptsCount": { "type": "integer" },
+        "mistakesCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subjectId", "topicId", "topicTitle", "masteryScore", "completionPercent", "minutesSpent", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded quiz evaluation, accuracy, and detected weak concepts",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "weakConcepts": { "type": "array", "maxLength": 20 },
+        "timeSpentSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "topic", "difficulty", "score", "totalQuestions", "accuracy", "weakConcepts", "createdAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated daily and weekly exam preparation schedule",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "examDate": { "type": "string", "maxLength": 30 },
+        "dailyHours": { "type": "number" },
+        "prepLevel": { "type": "string", "maxLength": 40 },
+        "topics": { "type": "array", "maxLength": 25 },
+        "scheduleMarkdown": { "type": "string", "maxLength": 12000 },
+        "tasks": { "type": "array", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "examDate", "dailyHours", "prepLevel", "scheduleMarkdown", "tasks", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "AI-generated structured notes, definitions, formulas, summaries, and flashcards",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "structuredNotes": { "type": "string", "maxLength": 15000 },
+        "definitions": { "type": "array", "maxLength": 25 },
+        "formulas": { "type": "array", "maxLength": 25 },
+        "flashcards": { "type": "array", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "title", "summary", "structuredNotes", "createdAt"]
+    },
+    "SavedResource": {
+      "title": "SavedResource",
+      "description": "Bookmarked external educational resource in student's personal library",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "source": { "type": "string", "maxLength": 120 },
+        "resourceType": { "type": "string", "maxLength": 40 },
+        "url": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 600 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "collectionName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "source", "url", "subject", "createdAt"]
+    },
+    "LibraryDocument": {
+      "title": "LibraryDocument",
+      "description": "Uploaded text/PDF learning document stored for grounded retrieval and semantic search",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "collectionName": { "type": "string", "maxLength": 80 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "contentText": { "type": "string", "maxLength": 45000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "subject", "collectionName", "fileName", "contentText", "createdAt"]
+    },
+    "AISession": {
+      "title": "AISession",
+      "description": "Persisted AI Tutor and Doubt Solver interaction logs",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionType": { "type": "string", "enum": ["tutor", "doubt"] },
+        "subject": { "type": "string", "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "response": { "type": "string", "maxLength": 16000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "sessionType", "subject", "prompt", "response", "createdAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked student achievement badge and XP reward",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "badgeKey": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "xpAwarded": { "type": "integer" },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "badgeKey", "title", "xpAwarded", "unlockedAt"]
+    },
+    "CuratedResource": {
+      "title": "CuratedResource",
+      "description": "Admin-managed verified educational resource available to all students",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "source": { "type": "string", "maxLength": 120 },
+        "resourceType": { "type": "string", "maxLength": 40 },
+        "url": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 600 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "source", "url", "subject", "createdBy", "createdAt"]
+    },
+    "CurriculumSubject": {
+      "title": "CurriculumSubject",
+      "description": "Admin-managed college subject and Smart Learning Path metadata",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 30 },
+        "branch": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "branch", "description", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile, onboarding telemetry, XP/streak, and adaptive AI state"
+    },
+    "/users/{userId}/learningProgress/{topicId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Topic mastery and completion metrics under user ownership"
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Quiz attempt scores and weak-concept diagnostics"
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Personalized daily and weekly study schedules"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Generated structured notes, definitions, formulas, and flashcards"
+    },
+    "/users/{userId}/savedResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/SavedResource" },
+      "description": "Bookmarked external resources organized by subject and collection"
+    },
+    "/users/{userId}/libraryDocs/{docId}": {
+      "schema": { "$ref": "#/entities/LibraryDocument" },
+      "description": "Student uploaded documents used for grounded retrieval and semantic search"
+    },
+    "/users/{userId}/aiSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AISession" },
+      "description": "AI Tutor and Doubt Solver interaction history"
+    },
+    "/users/{userId}/achievements/{badgeId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Earned badges and milestone rewards"
+    },
+    "/curatedResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/CuratedResource" },
+      "description": "Admin-curated verified educational resources"
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/CurriculumSubject" },
+      "description": "Admin-managed college curriculum subjects"
+    }
+  }
+}
